@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local Offers - Gamified Tourism</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <div class="bg-overlay"></div>
+
+    <header class="app-header">
+        <h1>Local Offers</h1>
+        <div class="user-info">
+            <span id="user-name"></span> | <span id="user-points"></span>
+        </div>
+    </header>
+
+    <main class="offers-main-content">
+        <section class="offers-container">
+            <h2 class="section-title">Exclusive Deals</h2>
+            <div id="offers-list" class="offers-grid">
+                </div>
+        </section>
+    </main>
+
+    <div id="offer-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modal-offer-name"></h2>
+            <p id="modal-offer-message"></p>
+            <p id="modal-offer-cost"></p>
+            <button id="confirm-claim-btn" class="btn-primary">Confirm & Claim</button>
+            <button id="cancel-claim-btn" class="btn-cancel">Cancel</button>
+        </div>
+    </div>
+
+    <script src="js/offers.js"></script>
+    <script>
+        // Set a default user to prevent errors if not logged in
+        if (!localStorage.getItem('currentUser')) {
+            localStorage.setItem('currentUser', JSON.stringify({ name: "Guest" }));
+            localStorage.setItem('points', '500');
+        }
+        document.getElementById('user-name').textContent = JSON.parse(localStorage.getItem('currentUser')).name;
+        document.getElementById('user-points').textContent = `Points: ${localStorage.getItem('points') || 0}`;
+    </script>
+</body>
+</html>

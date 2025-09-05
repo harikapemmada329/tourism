@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gamified Tourism App – Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="dashboard-container">
+    <section class="dashboard-card">
+      <header class="dashboard-header">
+        <h1>Welcome, <span id="user-name">Traveler</span> 👋</h1>
+        <p>Your adventure stats are here!</p>
+      </header>
+
+      <div class="points-display">
+        <h2>Total Points: <span id="dashboard-points">0</span></h2>
+      </div>
+
+      <nav class="dashboard-nav">
+        <a href="challenges.html" class="btn-primary">🎯 Go to Challenges</a>
+        <a href="leaderboard.html" class="btn-primary">🏆 View Leaderboard</a>
+        <a href="offers.html" class="btn-primary">🏪 Local Offers</a>
+        <a href="index.html" id="logoutBtn" class="btn-primary btn-logout">🚪 Logout</a>
+      </nav>
+    </section>
+  </main>
+
+  <script>
+    // Load user session
+    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+    if (!currentUser) {
+      alert("Please login first.");
+      window.location.href = "index.html";
+    } else {
+      document.getElementById("user-name").innerText = currentUser.name;
+    }
+
+    // Show points (default to 0 if missing)
+    const points = localStorage.getItem("points") || "0";
+    document.getElementById("dashboard-points").innerText = points;
+
+    // Logout
+    document.getElementById("logoutBtn").addEventListener("click", function () {
+      localStorage.removeItem("currentUser");
+      alert("You have been logged out.");
+    });
+  </script>
+</body>
+</html>

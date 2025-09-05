@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gamified Tourism App – Login</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="bg-overlay"></div>
+
+  <main class="auth-container">
+    <section class="auth-card">
+      <div class="auth-header">
+        <h1 style="color: black;">🌍 Gamified Tourism</h1>
+        <p style="color: black;">Explore • Play • Earn Rewards</p>
+      </div>
+
+      <form id="loginForm" class="auth-form" autocomplete="off" novalidate>
+        <h2>Login</h2>
+
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" placeholder="••••••••" required />
+          <p class="muted" style="text-align: right; margin-top: 5px;">
+            <a href="#" id="forgotPasswordLink" class="link">Forgot password?</a>
+          </p>
+        </div>
+
+        <button type="submit" class="btn-primary">Login</button>
+
+        <p class="muted">
+          New user?
+          <a href="register.html" class="link">Create an account</a>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    // Seed demo user for testing
+    (function seedDemoUser() {
+      const seeded = localStorage.getItem('demoSeeded');
+      if (!seeded) {
+        const users = [
+          { name: "Demo User", email: "demo@tourism.app", password: "123456" }
+        ];
+        localStorage.setItem('users', JSON.stringify(users));
+        localStorage.setItem('demoSeeded', 'yes');
+      }
+    })();
+
+    // LOGIN FORM SUBMISSION
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-password").value;
+
+      const users = JSON.parse(localStorage.getItem("users") || "[]");
+      const found = users.find(u => u.email.toLowerCase() === email.toLowerCase());
+
+      if (!found) {
+        alert("No account found for this email. Please register.");
+        return;
+      }
+      if (found.password !== password) {
+        alert("Incorrect password. Try again.");
+        return;
+      }
+
+      // Save current user session (frontend demo)
+      localStorage.setItem("currentUser", JSON.stringify(found));
+
+      // Initialize points if not already set
+      if (!localStorage.getItem("points")) {
+        localStorage.setItem("points", "150");
+      }
+
+      alert("Login successful!");
+      // Redirect to Explore Destinations first
+      window.location.href = "choice.html";
+    });
+
+    // Forgot Password Logic
+    document.getElementById("forgotPasswordLink").addEventListener("click", function(e) {
+      e.preventDefault();
+      const email = prompt("Please enter your email address to reset your password:");
+      if (email) {
+        const users = JSON.parse(localStorage.getItem("users") || "[]");
+        const userExists = users.some(u => u.email.toLowerCase() === email.toLowerCase());
+        
+        if (userExists) {
+          alert("A password reset link has been sent to your email (this is a demo feature).");
+        } else {
+          alert("Email not found. Please check the email address and try again.");
+        }
+      }
+    });
+  </script>
+</body>
+</html>
